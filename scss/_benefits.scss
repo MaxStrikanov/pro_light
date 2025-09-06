@@ -1,0 +1,147 @@
+@use './variables'as *;
+@use './fluid-utils'as *;
+@use './fonts'as *;
+
+.benefits {
+  
+  padding: fv(187.5, 250) 0;
+
+  & h2 {
+    margin:  0 0 fv(20, 40);
+    font-size: $fs42;
+    text-transform: uppercase;
+  }
+  
+
+   &__items {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: fv(40, 80);
+   }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__icon {
+    max-width: 80px;
+    max-height: 100px;
+  }
+
+  &__item {
+    display: flex;
+    align-items: flex-start;
+    gap: fv(20, 40);
+    border: 1px solid $white;
+    border-radius: 20px;
+    padding: 20px;
+     position: relative;       // нужно для псевдоэлементов
+    overflow: hidden;  
+    transition: all .3s;
+
+    &:nth-child(1):hover {
+      box-shadow: 3px 4px 10px 1px var(--glow-color);
+      transition: all .3s;
+      transform: translateX(-7px) translateY(-10px);
+    }
+
+     &:nth-child(2):hover {
+      box-shadow: 3px 4px 10px 1px var(--glow-color);
+      transition: all .3s;
+      transform: translateX(-7px) translateY(-10px);
+    }
+
+     &:nth-child(3):hover {
+      box-shadow: 3px 4px 10px 1px var(--glow-color);
+      transition: all .3s;
+      transform: translateX(-7px) translateY(-10px);
+    }
+
+     &:nth-child(4):hover {
+      box-shadow: 3px 4px 10px 1px var(--glow-color);
+      transition: all .3s;
+      transform: translateX(-7px) translateY(-10px);
+    }
+
+     &:nth-child(5):hover {
+      box-shadow: 3px 4px 10px 1px var(--glow-color);
+      transition: all .3s;
+      transform: translateX(-7px) translateY(-10px);
+    }
+
+     &:nth-child(6):hover {
+      box-shadow: 3px 4px 10px 1px var(--glow-color);
+      transition: all .3s;
+      transform: translateX(-7px) translateY(-10px);
+    }
+   
+    
+     &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      opacity: 0;
+      transition: opacity 400ms ease;
+      pointer-events: none;
+      will-change: opacity;
+      z-index: 0; // подсветка под контентом
+    }
+
+    // мягкая большая аура
+    &::before {
+    background: radial-gradient(
+      600px circle at var(--mx) var(--my),
+      color-mix(in srgb, var(--glow-color) 40%, transparent),
+      transparent 40%
+    );
+  }
+
+  &::after {
+    background: radial-gradient(
+      420px circle at var(--mx) var(--my),
+      color-mix(in srgb, var(--glow-color) 90%, transparent),
+      transparent 40%
+    );
+  }
+
+  &:hover::before,
+  &:hover::after {
+    opacity: 1;
+  }
+
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+
+}
+
+    &:hover .benefits__item::after {
+    // можно чуть приподнять базовую яркость
+     opacity: 0.6;
+  }
+
+  &__title {
+    color: #FFF;
+    font-family: Unbounded;
+    font-size: fv(21, 28);
+    font-style: normal;
+    font-weight: 400;
+    /* 42px */
+    text-transform: uppercase;
+    max-width: fv(243.75, 325);
+  }
+
+  &__text {
+    color: #FFF;
+    font-family: Geologica;
+    font-size: $fs22;
+    font-style: normal;
+    font-weight: 300;
+    line-height: 150%;
+  }
+
+}

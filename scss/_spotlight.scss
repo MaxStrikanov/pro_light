@@ -1,0 +1,65 @@
+@use './variables' as *;
+@use './fluid-utils' as *;
+@use './fonts' as *;
+
+.spotlight {
+  position: relative;
+  width: 100vw;
+  min-height: fv(645,860);
+  padding: fv(15, 30) 0 fv(60, 80);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+
+  // фон вынесен в отдельный слой
+  &__bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('/public/img/bg.avif');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    transform: translate3d(0,0,0) scale(1.05); // лёгкий запас, чтобы не было пустот по краям
+    will-change: transform;
+    z-index: 0;
+  }
+
+  .container {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .container, &__content {
+    position: relative;
+    z-index: 1;
+  }
+
+  &__content {
+    max-width: fv(337.5, 450);
+    display: flex;
+    flex-direction: column;
+    gap: fv(19, 25);
+  }
+
+  &__title {
+    font-family: Unbounded;
+    font-size: $fs42;
+    font-weight: 400;
+    line-height: 140%;
+    text-transform: uppercase;
+  }
+
+  &__text {
+    font-family: Geologica;
+    font-size: $fs22;
+    font-weight: 300;
+    line-height: 150%;
+  }
+}
+
+// уважение к пользователям с отключённой анимацией
+@media (prefers-reduced-motion: reduce) {
+  .spotlight__bg { transform: none !important; }
+}

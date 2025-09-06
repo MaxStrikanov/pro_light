@@ -1,0 +1,116 @@
+@use './variables'as *;
+@use './fluid-utils'as *;
+@use './fonts'as *;
+
+
+.hero {
+  position: relative;
+  width: 100vw;
+  padding:fv(15, 30) 0 fv(60, 80);
+
+  &__bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100%;
+    object-fit: fill;
+    z-index: -1;
+
+  }
+}
+
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header__contacts {
+  display: flex;
+  align-items: center;
+  gap: fv(10, 20);
+}
+
+.header__phone {
+  color: #FFF;
+  font-family: Geologica;
+  font-size: $fs18;
+  font-style: normal;
+  font-weight: 300;
+  line-height: 150%;
+}
+
+.header__btn {
+  border: none;
+  outline: none;
+  background-color: transparent;
+  color: $acccent-color;
+  cursor: pointer;
+  transition: color .3s ease-in-out;
+
+  &:hover {
+    color: $hover;
+    transition: color .3s ease-in-out;
+  }
+}
+
+.main {
+  margin: fv(60, 80) 0 0;
+
+  &__title {
+    font-family: Unbounded;
+    font-size: $fs42;
+    line-height: 140%;
+    text-transform: uppercase;
+    max-width: fv(411, 548);
+
+    &_tags {
+      display: flex;
+      align-items: center;
+      gap: fv(15, 25);
+      margin: fv(19.5, 25) 0 fv(60, 80);
+    }
+
+    &_tag {
+      font-family: Geologica;
+      font-size: $fs22;
+      font-style: normal;
+      font-weight: 300;
+      line-height: 150%;
+    }
+  }
+
+  &__text {
+    color: $bg-color;
+    font-family: Geologica;
+    font-size: $fs16;
+    font-style: normal;
+    font-weight: 300;
+    line-height: 150%;
+    max-width: fv(296.25, 395);
+    margin: fv(140.5, 187) 0 0;
+  }
+}
+
+.primary__btn {
+  display: inline-flex;
+  padding: fv(15, 20) fv(22.5, 30) fv(17.25, 23) fv(22.5, 30);
+  cursor: pointer;
+  background: $acccent-color;
+  color: $text-color;
+  border: none;
+  text-align: center;
+  font-family: Geologica;
+  font-size: $fs18;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%;
+  transition: background-color .3s ease-in-out;
+
+  &:hover {
+    background-color: $hover;
+    transition: background-color .3s ease-in-out;
+  }
+}

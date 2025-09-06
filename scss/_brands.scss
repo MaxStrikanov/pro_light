@@ -1,0 +1,84 @@
+@use './variables'as *;
+@use './fluid-utils'as *;
+@use './fonts'as *;
+
+
+.brands {
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: fv(187, 250);
+
+  &__title {
+    color: $white;
+    font-family: Unbounded;
+    font-size: $fs42;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 150%;
+    text-transform: uppercase;
+    max-width: fv(642, 856);
+    width: 100%;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: fv(28, 40);
+    margin: fv(90, 120) 0 0;
+    max-width: fv(765, 1020);
+    text-align: center;
+    font-family: Geologica;
+    font-size: 28px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: 150%;
+  }
+
+  &__logos {}
+
+  &__logo {}
+
+}
+
+.brands_marquee {
+  overflow: hidden;
+  white-space: nowrap;
+  margin: fv(60, 80) 0;
+}
+
+.brands__track {
+  display: flex;
+  width: max-content;
+  animation: scroll 30s linear infinite;
+}
+
+.brands__logos {
+  display: flex;
+  gap: 20px;
+}
+
+.brands__logo {
+  flex: 0 0 auto;
+  padding: 0 40px;
+}
+
+.brands__logo img {
+  height: auto; /* подгони под свои размеры */
+  display: block;
+}
+
+.brands__track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}

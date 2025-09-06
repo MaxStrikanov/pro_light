@@ -1,0 +1,25 @@
+@use './variables'as *;
+@use './fluid-utils'as *;
+@use './fonts'as *;
+
+.equipment {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: fv(30, 40) 0 0;
+}
+
+.equipment__content {
+  max-width: fv(654, 872);
+  display: flex;
+  flex-direction: column;
+  gap: fv(21.75, 30);
+}
+.equipment__text {
+  color: $white;
+font-family: Geologica;
+font-size: $fs22;
+font-style: normal;
+font-weight: 300;
+line-height: 150%; 
+}

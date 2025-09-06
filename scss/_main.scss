@@ -1,0 +1,36 @@
+@use './variables' as *;
+@use './fluid-utils' as *;
+@use './fonts' as *;
+
+.container {
+  width: min(100% - 30px, 1520px);
+  margin-inline: auto;
+  position: relative;
+}
+
+html {
+  scroll-behavior: smooth
+}
+
+body {
+  font-family: Unbounded;
+  font-weight: 400;
+  line-height: 1.6;
+  color: $white;
+  background: $base-color;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+}
+
+
+* {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  box-sizing: border-box;
+}
+
