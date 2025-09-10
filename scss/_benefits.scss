@@ -11,6 +11,12 @@
     font-size: $fs42;
     text-transform: uppercase;
   }
+
+  &__section {
+    background: 
+    linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.99)), 
+    url(/public/img/bg_2.avif) no-repeat center/cover;
+  }
   
 
    &__items {
@@ -39,6 +45,10 @@
      position: relative;       // нужно для псевдоэлементов
     overflow: hidden;  
     transition: all .3s;
+     background: rgba(141, 140, 140, 0.15); // лёгкая «дымка»
+  backdrop-filter: blur(10px);          // сам эффект стекла
+  -webkit-backdrop-filter: blur(10px);  // для Safari
+  cursor: none;
 
     &:nth-child(1):hover {
       box-shadow: 3px 4px 10px 1px var(--glow-color);

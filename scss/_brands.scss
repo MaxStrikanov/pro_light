@@ -8,7 +8,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: fv(187, 250);
+  padding: fv(187, 250) 0 fv(187, 250)  fv(60, 80);
 
   &__title {
     color: $white;
@@ -37,22 +37,25 @@
     line-height: 150%;
   }
 
-  &__logos {}
-
-  &__logo {}
+  &__logos {
+    display: inline-flex;           /* одна линия без переносов */
+  gap: clamp(24px, 4vw, 64px);
+  align-items: center;
+  will-change: transform;
+  }
 
 }
 
 .brands_marquee {
-  overflow: hidden;
-  white-space: nowrap;
+   overflow: hidden;
+  position: relative;
   margin: fv(60, 80) 0;
 }
 
 .brands__track {
   display: flex;
-  width: max-content;
-  animation: scroll 30s linear infinite;
+   will-change: transform;
+  transition: transform 0.1s linear;
 }
 
 .brands__logos {
@@ -74,11 +77,3 @@
   animation-play-state: paused;
 }
 
-@keyframes scroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}

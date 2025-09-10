@@ -1,0 +1,79 @@
+@use './variables'as *;
+@use './fluid-utils'as *;
+@use './fonts'as *;
+
+.delivery {
+  position: relative;
+  width: 100vw;
+  padding: fv(15, 30) 0 fv(60, 80);
+  height: fv(645, 860);
+  background: linear-gradient(90deg, rgba(72, 67, 80, 0.90) 0%, rgba(72, 67, 80, 0.50) 25.45%, rgba(72, 67, 80, 0.00) 46.28%);
+
+  &__video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100%;
+    object-fit: fill;
+    z-index: -1;
+  }
+
+  & .container {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    height: 100%;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    max-width: fv(267.75, 357);
+  }
+
+  &__title {
+    font-family: Unbounded;
+    font-size: $fs42;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 140%;
+    text-transform: uppercase;
+    
+  }
+
+  &__text {
+    font-family: Geologica;
+    font-size: $fs22;
+    font-style: normal;
+    font-weight: 300;
+    line-height: 150%;
+  }
+
+  &__items {
+    margin: fv(30, 40) 0 fv(89.25, 120);
+    display: flex;
+    align-items: center;
+    gap:  fv(75, 100);
+
+    & p{
+    font-family: Geologica;
+    font-size: $fs22;
+    font-style: normal;
+    font-weight: 300;
+    line-height: 150%; /* 33px */
+
+      &:nth-child(1) {
+      max-width: fv(381, 552);;
+    }
+
+     &:nth-child(2) {
+      max-width: fv(414, 589);
+    }
+  }
+
+  
+  }
+
+
+}
